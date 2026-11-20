@@ -1,0 +1,40 @@
+- titre: Assemblée de quartier
+  date: 12 décembre 2026
+  heure: 18 h 00
+  lieu: Salle communale
+  adresse: 12, rue de l’Exemple
+  description: Les habitants font le point sur le quartier et se retrouvent avant la fin de l’année.
+  ordre: La rencontre commence par un accueil, puis un tour de parole, les questions du quartier et les prochaines dates.
+  statut: a-venir
+- titre: Retrouvailles des membres
+  date: 18 janvier 2027
+  heure: 10 h 30
+  lieu: Maison du parti
+  adresse: 4, avenue des Tilleuls
+  description: Les membres reprennent contact, accueillent les nouveaux arrivants et fixent le calendrier du trimestre.
+  ordre: La matinée commence par les présentations, puis le calendrier et les questions.
+  statut: a-venir
+- titre: Rencontre ouverte
+  date: 7 mars 2027
+  heure: 17 h 00
+  lieu: Centre culturel
+  adresse: 28, place du Marché
+  description: La séance est ouverte aux personnes qui veulent entendre le parti et poser leurs questions.
+  ordre: La séance s’ouvre par une introduction, suivie des échanges, puis de la clôture.
+  statut: a-venir
+- titre: Bilan de l’année
+  date: 14 novembre 2026
+  heure: 19 h 00
+  lieu: Salle communale
+  adresse: 12, rue de l’Exemple
+  description: Les membres présents dressent le bilan des actions de l’année.
+  ordre: La soirée réunit le bilan, la discussion et le verre de l’amitié.
+  statut: passee
+- titre: Rentrée des membres
+  date: 6 septembre 2026
+  heure: 15 h 00
+  lieu: Maison du parti
+  adresse: 4, avenue des Tilleuls
+  description: Les membres reprennent après l’été et fixent le calendrier de l’automne.
+  ordre: La rencontre porte sur l’accueil, le calendrier et l’organisation.
+  statut: passee

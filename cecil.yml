@@ -1,0 +1,34 @@
+# Site configuration: https://cecil.app/documentation/configuration/
+title: ADQ
+baseline: 'Dates des rencontres et des retrouvailles'
+baseurl: /
+description: 'Dates des rencontres et des retrouvailles.'
+inscription: 'https://docs.google.com/forms/d/e/1FAIpQLSe7xl532KlWuU0-e7LkASki-XGAxt666RycqBKB4AD2a-NMdA/viewform'
+language: fr
+languages:
+  - code: fr
+    name: Français
+    locale: fr_FR
+#author:
+#  name: Your name
+#  url: https://example.com/
+image: icon.png # default image of social networks cards, stored in `assets/`
+taxonomies:
+  tags: tag
+## Additional entries of the main menu (pages are added with their `menu` front matter variable)
+#menus:
+#  main:
+#    - id: github
+#      name: GitHub
+#      url: https://github.com/
+#      weight: 99
+## Number of pages per page of a paginated list
+#pages:
+#  pagination:
+#    max: 5
+## Dates format
+date:
+  format: 'j F Y'
+## Default robots directive
+#metatags:
+#  robots: index,follow
