@@ -1,39 +1,22 @@
-# My website
+# Retrouvailles de l’ADQ
 
-This website is built with [Cecil](https://cecil.app), a static site generator.
+Site statique construit avec [Cecil](https://cecil.app).
 
-## Usage
-
-Preview the website locally (with live reload):
+## Prévisualiser
 
 ```bash
-cecil serve
+php cecil.phar serve
 ```
 
-Build the website (in the `_site/` directory):
+## Déployer
+
+1. Dans `cecil.yml`, remplacer `baseurl: /` par l’adresse publique, par exemple `https://exemple.com`.
+2. Construire le site :
 
 ```bash
-cecil build
+php cecil.phar build
 ```
 
-Create a new page:
+3. Publier le contenu du dossier `_site/`.
 
-```bash
-cecil new:page
-```
-
-> [!TIP]
-> If you use the Phar file, replace `cecil` with `php cecil.phar`.
-
-## Structure
-
-- `cecil.yml`: configuration
-- `pages/`: content, written in Markdown
-- `layouts/`: Twig templates (overrides the built-in ones)
-- `assets/`: images, styles and scripts, processed by Cecil
-- `data/`: data files (YAML, JSON, CSV, etc.)
-- `static/`: files copied as is
-
-## Documentation
-
-<https://cecil.app/documentation/>
+L’image de partage est `assets/preview.jpg`. Le titre et le texte affichés lors du partage viennent de `pages/index.md`.

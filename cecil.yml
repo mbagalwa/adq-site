@@ -1,34 +1,17 @@
-# Site configuration: https://cecil.app/documentation/configuration/
-title: Retrouvailles de l’ADQ
-baseline: 'Vendredi 26 mars 2027, à Québec'
+# Adresse publique du site. À remplacer par l’URL réelle avant le déploiement,
+# pour que l’image et les textes de partage soient des liens absolus.
 baseurl: /
-description: 'Soirée de retrouvailles des anciens de l’ADQ, le vendredi 26 mars 2027 à Québec.'
-inscription: 'https://docs.google.com/forms/d/e/1FAIpQLSe7xl532KlWuU0-e7LkASki-XGAxt666RycqBKB4AD2a-NMdA/viewform'
+title: Retrouvailles de l’ADQ
+baseline: Vendredi 26 mars 2027, à Québec
+description: Le vendredi 26 mars 2027, les anciens de l’ADQ se retrouvent à Québec, de 17 h à minuit. Bouchées servies, 100 $ par personne.
+inscription: https://docs.google.com/forms/d/e/1FAIpQLSe7xl532KlWuU0-e7LkASki-XGAxt666RycqBKB4AD2a-NMdA/viewform
 language: fr
 languages:
   - code: fr
     name: Français
-    locale: fr_FR
-#author:
-#  name: Your name
-#  url: https://example.com/
-image: icon.png # default image of social networks cards, stored in `assets/`
-taxonomies:
-  tags: tag
-## Additional entries of the main menu (pages are added with their `menu` front matter variable)
-#menus:
-#  main:
-#    - id: github
-#      name: GitHub
-#      url: https://github.com/
-#      weight: 99
-## Number of pages per page of a paginated list
-#pages:
-#  pagination:
-#    max: 5
-## Dates format
+    locale: fr_CA
+image: preview.jpg
 date:
-  format: 'j F Y'
-## Default robots directive
-#metatags:
-#  robots: index,follow
+  format: j F Y
+metatags:
+  robots: index,follow
