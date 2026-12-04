@@ -1,128 +1,105 @@
-{% set a_venir = [] %}
-{% set passees = [] %}
-{% for item in site.data.rencontres %}
-  {% if item.statut == 'a-venir' %}
-    {% set a_venir = a_venir|merge([item]) %}
-  {% else %}
-    {% set passees = passees|merge([item]) %}
-  {% endif %}
-{% endfor %}
-{% set prochaine = a_venir|first %}
 <!DOCTYPE html>
 <html lang="{{ site.language }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ page.title }}, {{ site.title }}</title>
-  <meta name="description" content="{{ page.description }}">
+  <title>Retrouvailles de l’ADQ</title>
+  <meta name="description" content="Soirée de retrouvailles des anciens de l’ADQ, le vendredi 26 mars 2027 à Québec.">
   <link rel="icon" href="{{ asset('logo.png') }}" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ asset('styles.css') }}">
 </head>
 <body>
   <header class="site-header">
-    <div class="nav-shell">
-      <nav class="nav-links" aria-label="Sections" aria-hidden="true">
-        <a href="#a-venir">À venir</a>
-        <a href="#sur-place">Sur place</a>
-        <a href="#archives">Archives</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <a class="logo" href="#prochaine" aria-label="{{ site.title }}, accueil">
-        <img src="{{ asset('logo.png') }}" alt="" width="34" height="26">
+    <div class="shell header-bar">
+      <a class="logo" href="#soir">
+        <img src="{{ asset('logo-mark.png') }}" alt="Action démocratique du Québec">
       </a>
-      <a class="join" href="{{ site.inscription }}" target="_blank" rel="noopener noreferrer">Nous rejoindre</a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#invitation">La soirée</a>
+        <a href="#faits">Détails</a>
+      </nav>
+      <a class="btn" href="{{ site.inscription }}" target="_blank" rel="noopener noreferrer">Je m’inscris</a>
     </div>
   </header>
 
-  <main>
-    <section class="hero" id="prochaine">
-      <div class="shell">
-        <div class="hero-inner">
-          <h1>La prochaine rencontre, c’est <span class="mark">{{ prochaine.date }}</span></h1>
-          <div class="hero-aside">
-            <p>{{ prochaine.description }}</p>
-            <a class="text-link" href="#a-venir">Voir les dates</a>
-          </div>
-        </div>
-        <figure class="hero-photo">
-          <img src="{{ asset('hero.jpg') }}" alt="Personnes réunies lors d’une rencontre">
-        </figure>
-      </div>
-    </section>
+  <section class="hero" id="soir">
+    <img src="https://images.unsplash.com/photo-1594122230689-45899d9e6f69?auto=format&fit=crop&w=2400&q=80" alt="Un orateur face à une salle, lors d’un événement">
+    <div class="shell hero-copy">
+      <h1>Presque 20 ans déjà.<br>On rassemble la gang.</h1>
+    </div>
+  </section>
 
-    <section class="vision" id="sur-place">
-      <div class="shell vision-grid">
-        <p class="kicker">/ Prochaine /</p>
-        <div>
-          <h2>{{ prochaine.titre }} se tient à {{ prochaine.lieu }}.</h2>
-          <p class="vision-copy">{{ prochaine.ordre }}</p>
-          <ul class="stats">
-            <li>
-              <strong>{{ prochaine.date }}</strong>
-              <span>Date</span>
-            </li>
-            <li>
-              <strong>{{ prochaine.heure }}</strong>
-              <span>Heure</span>
-            </li>
-            <li>
-              <strong>{{ a_venir|length }}</strong>
-              <span>Rencontres à venir</span>
-            </li>
-          </ul>
-        </div>
+  <section class="facts" id="faits">
+    <div class="facts-band">
+      <div class="facts-inner">
+      <p>Le 26 mars 2007, l’ADQ formait l’opposition officielle à l’Assemblée nationale. Le vendredi 26 mars 2027, on se revoit à Québec, le temps d’une soirée.</p>
+      <p class="facts-date">26<br>mars<br>2027</p>
+      <div>
+        <p>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span>17 h jusqu’à<br>minuit</span>
+        </p>
+        <p>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <span>Québec, endroit central<br>Le lieu suivra bientôt</span>
+        </p>
+        <p>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h11A2.5 2.5 0 0 1 20 8.5V10a2 2 0 0 0 0 4v1.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 15.5V14a2 2 0 0 0 0-4V8.5z"/><path d="M12 6v12"/></svg>
+          <span>100 $ par personne<br>Bouchées servies, bar payant</span>
+        </p>
       </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <section class="band" id="a-venir">
-      <div class="shell">
-        <h2>Les prochaines rencontres</h2>
-        <p class="section-lead">Chaque date indique l’heure et le lieu de la retrouvaille.</p>
-        <ul class="cards">
-          {% for item in a_venir %}
-            <li class="card">
-              <p class="card-date">{{ item.date }}</p>
-              <h3>{{ item.titre }}</h3>
-              <p>{{ item.heure }} · {{ item.lieu }}</p>
-              <p>{{ item.description }}</p>
-            </li>
-          {% endfor %}
-        </ul>
+  <section class="invite" id="invitation">
+    <div class="shell invite-grid">
+      <h2>Retrouver ceux qui étaient là.</h2>
+      <div>
+        <p>Candidats, députés, employés de l’Assemblée, des bureaux de comté ou de la permanence, bénévoles, et ceux et celles qui étaient toujours là quand ça comptait.</p>
+        <p>On prend un verre, on renoue avec de vieux amis et on se rappelle quelques bons souvenirs.</p>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="band" id="archives">
-      <div class="shell">
-        <h2>Rencontres passées</h2>
-        <p class="section-lead">Les rencontres déjà tenues restent visibles ici.</p>
-        <ul class="cards">
-          {% for item in passees %}
-            <li class="card">
-              <p class="card-date">{{ item.date }}</p>
-              <h3>{{ item.titre }}</h3>
-              <p>{{ item.heure }} · {{ item.lieu }}</p>
-              <p>{{ item.description }}</p>
-            </li>
-          {% endfor %}
-        </ul>
-      </div>
-    </section>
+  <section class="thursday" id="jeudi">
+    <div class="thursday-copy">
+      <p class="thursday-kicker">Pour les élu.e.s</p>
+      <h2>Le jeudi</h2>
+      <p>Pour les anciens et anciennes élu.e.s, Catherine Morissette prépare également une activité qui aura lieu le jeudi. Plus de détails suivront sous peu.</p>
+    </div>
+    <img src="{{ asset('catherine_morissett.png') }}" alt="Catherine Morissette">
+  </section>
 
-    <section class="band" id="contact">
-      <div class="shell contact-inner">
-        <h2>Écrire au parti</h2>
-        <p class="section-lead">Une question sur une date ou un lieu.</p>
-        <p class="contact-mail"><a href="mailto:contact@example.com">contact@example.com</a></p>
+  <section class="signup" id="inscription">
+    <div class="shell">
+      <div class="signup-intro">
+        <h2>Réservez votre place</h2>
+        <p class="signup-lead">Pour réserver votre place, remplissez simplement le formulaire d’inscription.</p>
       </div>
-    </section>
-  </main>
+      <ol class="signup-steps">
+        <li>
+          <p>Indiquez-nous qui sera présent en remplissant le formulaire.</p>
+          <a class="btn" href="{{ site.inscription }}" target="_blank" rel="noopener noreferrer">Je m’inscris</a>
+        </li>
+        <li>
+          <p>Suite à la réception de votre formulaire complété, les instructions de paiement vous seront acheminées par courriel.</p>
+        </li>
+        <li>
+          <p>Vous recevrez une confirmation lorsque votre inscription et votre paiement auront été reçus.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
 
   <footer class="site-footer">
-    <div class="shell footer-shell">
-      <p>{{ site.title }}</p>
-      <p>{{ site.baseline }}</p>
+    <div class="shell footer-grid">
+      <a href="mailto:retrouvaillesadq@gmail.com">retrouvaillesadq@gmail.com</a>
+      <p>Initiative indépendante, organisée par des anciens de l’ADQ, sans affiliation avec un parti politique existant.</p>
     </div>
   </footer>
-  <script src="{{ asset('site.js') }}"></script>
 </body>
 </html>

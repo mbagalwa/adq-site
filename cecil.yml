@@ -1,8 +1,8 @@
 # Site configuration: https://cecil.app/documentation/configuration/
-title: ADQ
-baseline: 'Dates des rencontres et des retrouvailles'
+title: Retrouvailles de l’ADQ
+baseline: 'Vendredi 26 mars 2027, à Québec'
 baseurl: /
-description: 'Dates des rencontres et des retrouvailles.'
+description: 'Soirée de retrouvailles des anciens de l’ADQ, le vendredi 26 mars 2027 à Québec.'
 inscription: 'https://docs.google.com/forms/d/e/1FAIpQLSe7xl532KlWuU0-e7LkASki-XGAxt666RycqBKB4AD2a-NMdA/viewform'
 language: fr
 languages:
