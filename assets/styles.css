@@ -121,7 +121,7 @@ h2 {
 }
 
 .logo img {
-  width: 7.2rem;
+  width: 8.6rem;
   height: auto;
   background: none;
 }
@@ -134,11 +134,56 @@ h2 {
   position: relative;
 }
 
-.hero img {
+.media {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.media-lqip,
+.media-full {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media-lqip {
+  position: absolute;
+  inset: 0;
+  filter: blur(18px);
+  transform: scale(1.08);
+  z-index: 0;
+}
+
+.media-full {
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  filter: blur(12px);
+  transform: scale(1.02);
+  transition: opacity 0.55s ease, filter 0.7s ease, transform 0.7s ease;
+}
+
+.media-loaded .media-full {
+  opacity: 1;
+  filter: blur(0);
+  transform: none;
+}
+
+.media-loaded .media-lqip {
+  opacity: 0;
+  transition: opacity 0.45s ease 0.15s;
+}
+
+.media-hero {
   width: 100%;
   height: min(72vh, 40rem);
-  object-fit: cover;
-  object-position: center 58%;
+}
+
+.media-hero .media-lqip,
+.media-hero .media-full {
+  object-position: center 42%;
 }
 
 .hero-copy {
@@ -219,7 +264,7 @@ h2 {
 }
 
 .thursday {
-  padding: 1rem 1.5rem 3.5rem;
+  padding: 1rem 1.5rem 7rem;
   color: var(--ink);
 }
 
@@ -229,7 +274,7 @@ h2 {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
   align-items: stretch;
-  min-height: 24rem;
+  min-height: 32rem;
   overflow: hidden;
   background: #f3f1ee;
   border-radius: 0.55rem;
@@ -243,15 +288,139 @@ h2 {
 }
 
 .thursday-quote {
-  max-width: 22rem;
-  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  max-width: 28rem;
+  font-size: clamp(1.2rem, 2vw, 1.65rem);
   font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.45;
 }
 
+.thursday-note {
+  max-width: 28rem;
+  margin-top: 1.75rem;
+  color: var(--muted);
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.thursday-note a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+
+.thursday-note a:hover {
+  color: var(--red);
+}
+
+.thursday-date {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  overflow: hidden;
+  background: var(--red);
+  color: var(--white);
+}
+
+.thursday-date::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: -55%;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.45) 1px, transparent 1px);
+  background-size: 8.75rem 7.4rem;
+  transform: rotate(-8deg) skewX(-6deg);
+  pointer-events: none;
+}
+
+.thursday-date::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.85;
+  mix-blend-mode: soft-light;
+  background-image: url("grain.png");
+  background-size: 180px 180px;
+}
+
+.thursday-date-icon {
+  position: absolute;
+  z-index: 2;
+  top: 1.35rem;
+  left: 1.45rem;
+  width: 2.15rem;
+  height: 2.15rem;
+  color: rgba(232, 224, 212, 0.92);
+  transform: rotate(-8deg);
+}
+
+.thursday-date-layout {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding-left: 0.35rem;
+}
+
+.thursday-date-top {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.thursday-date-day {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 7.1rem;
+  height: 7.1rem;
+  font-size: clamp(4.6rem, 6vw, 5.5rem);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 0.8;
+}
+
+.thursday-date-day svg {
+  position: absolute;
+  inset: -18%;
+  width: 136%;
+  height: 136%;
+  color: rgba(232, 224, 212, 0.92);
+}
+
+.thursday-date-month {
+  font-size: clamp(1.7rem, 2.6vw, 2.15rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+.thursday-date-year {
+  display: inline-block;
+  margin-left: 0.85rem;
+  padding: 0.32rem 0.62rem 0.38rem;
+  background: #fff;
+  color: #1c1c1c;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  transform: rotate(-2deg);
+}
+
 .thursday-hit {
   position: relative;
+  display: inline;
+  white-space: nowrap;
   background: color-mix(in srgb, var(--red) 72%, #f3f1ee);
   color: var(--white);
   padding: 0.04em 0.38em 0.08em;
@@ -284,28 +453,8 @@ h2 {
   transform: translate(57%, 42%);
 }
 
-.thursday-name {
-  margin-top: 1.75rem;
-  font-size: 1rem;
-  font-weight: 600;
-}
-
-.thursday-role {
-  margin-top: 0.15rem;
-  color: var(--muted);
-  font-size: 0.92rem;
-}
-
-.thursday-card img {
-  width: 100%;
-  height: 100%;
-  min-height: 24rem;
-  object-fit: cover;
-  object-position: center 18%;
-}
-
 .invite {
-  padding: 5rem 0 5.5rem;
+  padding: 5rem 0 3rem;
 }
 
 .invite-grid {
@@ -316,7 +465,10 @@ h2 {
 }
 
 .invite h2 {
-  font-size: clamp(2.6rem, 4.4vw, 3.8rem);
+  max-width: 12em;
+  margin-bottom: 1.15rem;
+  font-size: clamp(2.4rem, 4vw, 3.5rem);
+  line-height: 1.14;
 }
 
 .invite p {
@@ -329,7 +481,7 @@ h2 {
 }
 
 .signup {
-  padding: 4.75rem 0 5.25rem;
+  padding: 2.75rem 0 5.25rem;
 }
 
 .signup-intro {
@@ -430,9 +582,9 @@ h2 {
 }
 
 .footer-note {
-  max-width: 16rem;
+  max-width: 17rem;
   margin: 0;
-  color: var(--muted);
+  color: var(--ink);
   line-height: 1.45;
 }
 
@@ -446,7 +598,7 @@ h2 {
   align-items: center;
   gap: 0.45rem;
   margin-bottom: 0.55rem;
-  font-size: 1.12rem;
+  font-size: 0.95rem;
   font-weight: 600;
 }
 
@@ -483,22 +635,35 @@ h2 {
   white-space: nowrap;
 }
 
-@media (min-width: 1280px) {
-  .thursday-quote {
-    max-width: none;
-  }
-}
+/* responsive */
 
 @media (max-width: 800px) {
   .header-bar {
-    flex-wrap: wrap;
-    padding-block: 0.8rem;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 0;
+    padding-block: 0.7rem;
+  }
+
+  .logo img {
+    width: 5.75rem;
+  }
+
+  .header-bar .btn {
+    flex-shrink: 0;
+    padding: 0.7rem 0.95rem;
+    font-size: 0.92rem;
   }
 
   .facts-inner,
   .invite-grid,
   .signup-steps {
     grid-template-columns: 1fr;
+  }
+
+  .invite h2 {
+    max-width: none;
   }
 
   .footer-top,
@@ -508,7 +673,7 @@ h2 {
   }
 
   .thursday {
-    padding: 1.5rem 1.25rem 2.5rem;
+    padding: 1.5rem 1.25rem 4.5rem;
   }
 
   .thursday-card {
@@ -517,20 +682,20 @@ h2 {
   }
 
   .thursday-copy {
-    padding: 1.75rem 1.4rem 0.25rem;
+    padding: 1.75rem 1.4rem 1.5rem;
   }
 
-  .thursday-card img {
-    width: 90%;
-    height: auto;
-    min-height: 0;
-    margin-inline: auto;
-    aspect-ratio: 783 / 866;
-    object-fit: cover;
-    object-position: center;
+  .thursday-date {
+    min-height: 16rem;
   }
 
-  .hero img {
+  .thursday-date-day {
+    width: 6.4rem;
+    height: 6.4rem;
+    font-size: 4.15rem;
+  }
+
+  .media-hero {
     height: 52vh;
   }
 
@@ -545,5 +710,36 @@ h2 {
   .facts-inner>div {
     border-left: 0;
     border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+}
+
+@media (min-width: 1280px) {
+  .thursday-copy {
+    padding-left: 1.5rem;
+  }
+
+  .thursday-quote {
+    max-width: none;
+  }
+}
+
+@media (min-width: 1600px) {
+
+  .hero,
+  .media-hero {
+    height: 70dvh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .media-full,
+  .media-loaded .media-lqip {
+    transition: none;
+  }
+
+  .media-full {
+    filter: none;
+    transform: none;
   }
 }
