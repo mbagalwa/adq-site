@@ -1,8 +1,16 @@
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/SpaceGrotesk-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
   --ink: #172033;
   --muted: #5c6b80;
   --line: #e6ebf2;
-  --red: #ef2e31;
+  --primary: #1f58af;
+  --primary-hover: #18498c;
   --white: #fff;
   --max: 68rem;
   --font: Manrope, "Segoe UI", sans-serif;
@@ -15,7 +23,7 @@
 html {
   scroll-behavior: smooth;
   scrollbar-width: thin;
-  scrollbar-color: var(--red) transparent;
+  scrollbar-color: var(--primary) transparent;
 }
 
 ::-webkit-scrollbar {
@@ -28,12 +36,12 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--red);
+  background: var(--primary);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #d12629;
+  background: var(--primary-hover);
 }
 
 body {
@@ -83,8 +91,10 @@ h2 {
 }
 
 .btn {
-  display: inline-block;
-  background: var(--red);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--primary);
   color: var(--white);
   text-decoration: none;
   font-weight: 500;
@@ -93,7 +103,7 @@ h2 {
 }
 
 .btn:hover {
-  background: #d12629;
+  background: var(--primary-hover);
 }
 
 .site-header {
@@ -107,23 +117,45 @@ h2 {
 }
 
 .header-bar {
+  position: relative;
   min-height: 5rem;
   display: flex;
   align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  max-width: none;
   gap: 1.5rem;
-  padding-block: 0.85rem;
+  padding: 1.8vw 4vw;
 }
 
 .logo {
+  position: absolute;
+  left: 50%;
+  top: 1.65vw;
   display: flex;
   align-items: center;
+  justify-content: center;
+  gap: 0.42em;
+  font-size: 4.8vw;
   text-decoration: none;
+  transform: translateX(-50%);
 }
 
 .logo img {
-  width: 7.2rem;
-  height: auto;
+  width: auto;
+  height: 1.13em;
   background: none;
+}
+
+.logo img:last-child {
+  height: 1em;
+}
+
+.logo i {
+  display: block;
+  width: 1px;
+  height: 0.64em;
+  background: #bdc8d9;
 }
 
 .header-bar .btn {
@@ -132,34 +164,66 @@ h2 {
 
 .hero {
   position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  height: 64vw;
+  min-height: 0;
+  padding-top: 9.3vw;
+  overflow: hidden;
+  background: #fff var(--hero-lqip) center bottom / cover no-repeat;
 }
 
-.hero img {
+.hero-photo {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: min(72vh, 40rem);
+  height: 100%;
+  max-width: none;
   object-fit: cover;
-  object-position: center 58%;
+  object-position: center bottom;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(to bottom,
+      #fff 10%,
+      rgba(255, 255, 255, 0.99) 13%,
+      rgba(255, 255, 255, 0.95) 18%,
+      rgba(255, 255, 255, 0.83) 24%,
+      rgba(255, 255, 255, 0.53) 29%,
+      rgba(255, 255, 255, 0.18) 34%,
+      rgba(255, 255, 255, 0) 39%);
 }
 
 .hero-copy {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding-bottom: 2.4rem;
-  padding-top: 6rem;
-  background: linear-gradient(transparent, rgba(12, 16, 24, 0.28));
-  color: var(--white);
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  text-align: center;
 }
 
 .hero-copy h1 {
-  max-width: 22ch;
+  max-width: none;
+  color: #103779;
+  font-family: "Space Grotesk", var(--font);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 9.5vw;
+  letter-spacing: -0.075em;
+  line-height: 1;
 }
 
 .facts-band {
   --band: min(var(--max), 100%);
+  --band-dark: #333;
   --split: calc((100% - var(--band)) / 2 + var(--band) * 1.2 / 2.85);
-  background: linear-gradient(to right, var(--red) var(--split), #111 var(--split));
+  background: linear-gradient(to right, var(--primary) var(--split), var(--band-dark) var(--split));
   color: var(--white);
 }
 
@@ -219,7 +283,7 @@ h2 {
 }
 
 .thursday {
-  padding: 1rem 1.5rem 3.5rem;
+  padding: 1rem 1.5rem 7rem;
   color: var(--ink);
 }
 
@@ -229,7 +293,7 @@ h2 {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
   align-items: stretch;
-  min-height: 24rem;
+  min-height: 32rem;
   overflow: hidden;
   background: #f3f1ee;
   border-radius: 0.55rem;
@@ -243,20 +307,89 @@ h2 {
 }
 
 .thursday-quote {
-  max-width: 22rem;
-  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  max-width: 28rem;
+  font-size: clamp(1.2rem, 2vw, 1.65rem);
   font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.45;
 }
 
+.thursday-note {
+  max-width: 28rem;
+  margin-top: 1.75rem;
+  color: var(--muted);
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.thursday-note a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+
+.thursday-note a:hover {
+  color: var(--primary);
+}
+
+.thursday-date {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  overflow: hidden;
+  background: var(--primary);
+  color: var(--white);
+}
+
+.thursday-date::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: -55%;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.45) 1px, transparent 1px);
+  background-size: 8.75rem 7.4rem;
+  transform: rotate(-8deg) skewX(-6deg);
+  pointer-events: none;
+}
+
+.thursday-date::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.85;
+  mix-blend-mode: soft-light;
+  background-image: url("grain.png");
+  background-size: 180px 180px;
+}
+
+.thursday-date-label {
+  position: relative;
+  z-index: 2;
+  max-width: 13ch;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+
 .thursday-hit {
   position: relative;
-  background: color-mix(in srgb, var(--red) 72%, #f3f1ee);
+  display: inline;
+  white-space: nowrap;
+  background: color-mix(in srgb, var(--primary) 72%, #f3f1ee);
   color: var(--white);
   padding: 0.04em 0.38em 0.08em;
-  border-left: 2.5px solid var(--red);
-  border-right: 2.5px solid var(--red);
+  border-left: 2.5px solid var(--primary);
+  border-right: 2.5px solid var(--primary);
   border-radius: 0.08em;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
@@ -269,7 +402,7 @@ h2 {
   width: 0.38em;
   height: 0.38em;
   border-radius: 50%;
-  background: var(--red);
+  background: var(--primary);
 }
 
 .thursday-hit::before {
@@ -284,28 +417,8 @@ h2 {
   transform: translate(57%, 42%);
 }
 
-.thursday-name {
-  margin-top: 1.75rem;
-  font-size: 1rem;
-  font-weight: 600;
-}
-
-.thursday-role {
-  margin-top: 0.15rem;
-  color: var(--muted);
-  font-size: 0.92rem;
-}
-
-.thursday-card img {
-  width: 100%;
-  height: 100%;
-  min-height: 24rem;
-  object-fit: cover;
-  object-position: center 18%;
-}
-
 .invite {
-  padding: 5rem 0 5.5rem;
+  padding: 5rem 0 3rem;
 }
 
 .invite-grid {
@@ -316,7 +429,10 @@ h2 {
 }
 
 .invite h2 {
-  font-size: clamp(2.6rem, 4.4vw, 3.8rem);
+  max-width: 12em;
+  margin-bottom: 1.15rem;
+  font-size: clamp(2.4rem, 4vw, 3.5rem);
+  line-height: 1.14;
 }
 
 .invite p {
@@ -329,7 +445,7 @@ h2 {
 }
 
 .signup {
-  padding: 4.75rem 0 5.25rem;
+  padding: 2.75rem 0 5.25rem;
 }
 
 .signup-intro {
@@ -381,7 +497,7 @@ h2 {
   bottom: 0;
   left: -1px;
   width: 2px;
-  background: var(--red);
+  background: var(--primary);
   transform: scaleY(0);
   transform-origin: top;
   transition: transform 0.28s ease;
@@ -398,7 +514,7 @@ h2 {
   font-weight: 500;
   letter-spacing: -0.04em;
   line-height: 0.95;
-  color: var(--red);
+  color: var(--primary);
 }
 
 .signup-steps p {
@@ -430,9 +546,9 @@ h2 {
 }
 
 .footer-note {
-  max-width: 16rem;
+  max-width: 17rem;
   margin: 0;
-  color: var(--muted);
+  color: var(--ink);
   line-height: 1.45;
 }
 
@@ -446,7 +562,7 @@ h2 {
   align-items: center;
   gap: 0.45rem;
   margin-bottom: 0.55rem;
-  font-size: 1.12rem;
+  font-size: 0.95rem;
   font-weight: 600;
 }
 
@@ -467,7 +583,7 @@ h2 {
 }
 
 .footer-cols a:hover {
-  color: var(--red);
+  color: var(--primary);
 }
 
 .footer-mark {
@@ -483,22 +599,42 @@ h2 {
   white-space: nowrap;
 }
 
-@media (min-width: 1280px) {
-  .thursday-quote {
-    max-width: none;
-  }
-}
+/* responsive */
 
 @media (max-width: 800px) {
   .header-bar {
-    flex-wrap: wrap;
-    padding-block: 0.8rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.75rem;
+    min-height: 0;
+    padding: 0.7rem 1.5rem;
+  }
+
+  .logo {
+    position: static;
+    left: auto;
+    top: auto;
+    grid-column: 1;
+    justify-content: flex-start;
+    gap: 0.55rem;
+    min-width: 0;
+    transform: none;
+  }
+
+  .header-bar .btn {
+    grid-column: 2;
+    flex-shrink: 0;
+    margin-left: 0;
   }
 
   .facts-inner,
   .invite-grid,
   .signup-steps {
     grid-template-columns: 1fr;
+  }
+
+  .invite h2 {
+    max-width: none;
   }
 
   .footer-top,
@@ -508,7 +644,7 @@ h2 {
   }
 
   .thursday {
-    padding: 1.5rem 1.25rem 2.5rem;
+    padding: 1.5rem 1.25rem 4.5rem;
   }
 
   .thursday-card {
@@ -517,33 +653,76 @@ h2 {
   }
 
   .thursday-copy {
-    padding: 1.75rem 1.4rem 0.25rem;
+    padding: 1.75rem 1.4rem 1.5rem;
   }
 
-  .thursday-card img {
-    width: 90%;
-    height: auto;
-    min-height: 0;
-    margin-inline: auto;
-    aspect-ratio: 783 / 866;
-    object-fit: cover;
-    object-position: center;
+  .thursday-date {
+    min-height: 14rem;
   }
 
-  .hero img {
-    height: 52vh;
+  .thursday-date-label {
+    max-width: 16ch;
+    font-size: 1.85rem;
   }
 
   .facts-band {
-    background: #111;
+    background: var(--band-dark);
   }
 
   .facts-inner>p:first-child {
-    background: var(--red);
+    background: var(--primary);
   }
 
   .facts-inner>div {
     border-left: 0;
     border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+}
+
+@media (min-width: 1280px) {
+  .thursday-copy {
+    padding-left: 1.5rem;
+  }
+
+  .thursday-quote {
+    max-width: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .logo {
+    font-size: 6.2vw;
+    gap: 0.27em;
+  }
+
+  .hero {
+    height: 78vw;
+    min-height: 0;
+    padding-top: 16.2vw;
+    padding-bottom: 0;
+  }
+
+  .hero::after {
+    background: linear-gradient(to bottom,
+        #fff 18%,
+        rgba(255, 255, 255, 0.99) 21%,
+        rgba(255, 255, 255, 0.92) 27%,
+        rgba(255, 255, 255, 0.72) 33%,
+        rgba(255, 255, 255, 0.29) 39%,
+        rgba(255, 255, 255, 0) 46%);
+  }
+
+  .hero-copy h1 {
+    font-size: 10.65vw;
+  }
+
+  .hero-photo {
+    position: absolute;
+    inset: auto 0 0;
+    width: 100%;
+    height: auto;
+    max-width: none;
+    object-fit: contain;
+    object-position: center bottom;
   }
 }
